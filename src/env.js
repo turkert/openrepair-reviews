@@ -1,6 +1,5 @@
 // The only place the app reads environment variables (Worker secrets and vars, or the Node.js
-// environment). The list is fixed. There is no supplier entry and there never will be one:
-// test/supplier.test.js fails if any other file reads process.env or if a supplier name shows up here.
+// environment). The list is fixed; test/supplier.test.js checks that no other file reads process.env.
 const NAMES = Object.freeze([
   'SETUP_CODE', // optional: only someone with this code can create the first admin account
   'SESSION_SECRET', // optional: otherwise made once and kept in the shop's own database

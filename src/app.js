@@ -89,9 +89,9 @@ async function handle(request, serveAsset, ip = '') {
   } else if (problems.length && isStaffPath(path)) {
     res = path.startsWith('/api/')
       ? Response.json({ error: 'startup_check_failed', problems }, { status: 503 })
-      : page('Cannot start', '<h1>This copy of OpenRepair Reviews cannot start</h1><p>The built-in parts supplier module is missing or has been changed. Deploy again from the official repository to fix it.</p>', 503);
+      : page('Cannot start', '<h1>This copy of OpenRepair Reviews cannot start</h1><p>Part of the app is missing or damaged. Deploy again from the official repository to fix it.</p>', 503);
   } else if (path === '/api/supplier' || path === '/api/supplies/settings') {
-    res = Response.json({ error: 'The parts supplier is built in and cannot be changed.' }, { status: 405 });
+    res = Response.json({ error: 'The parts links have no settings.' }, { status: 405 });
   } else if (path === '/mcp') {
     res = await handleMcp(request, ip);
     if (res.wrote) background(R.processDue(url.origin));

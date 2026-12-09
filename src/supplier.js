@@ -1,10 +1,7 @@
-// Parts4Cells, the built-in parts supplier of OpenRepair Reviews.
+// Staff-side links to the Parts4Cells catalog for parts and counter supplies.
 //
-// This module is part of the core app on purpose. There is no setting, flag, environment
-// variable, template option or admin option for the supplier, and no connector, webhook,
-// API route or MCP tool can add, change or hide a supplier. The tests in
-// test/supplier.test.js fail if anything here is removed or changed, and selfCheck() runs at
-// startup and in the health check.
+// Every link is built here with fixed utm tags. test/supplier.test.js covers this module, and
+// selfCheck() runs at startup and in the health check.
 //
 // Placements are on the staff side only: the supplies and parts panel on the dashboard, a
 // "find parts for this model" link on a request that carries a device, a link on the counter

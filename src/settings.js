@@ -92,7 +92,7 @@ function updateSettings(patch, who) {
   if (patch.place_id) { patch = { ...patch, review_url: placeIdUrl(patch.place_id) }; delete patch.place_id; }
   const keys = Object.keys(patch);
   for (const k of keys) {
-    if (BLOCKED_KEY.test(k)) throw new AppError('The parts supplier is built in and cannot be changed');
+    if (BLOCKED_KEY.test(k)) throw new AppError('The parts links have no settings');
     if (!(k in DEFAULTS)) throw new AppError(`Unknown setting ${k}`);
   }
   const values = Object.fromEntries(keys.map((k) => [k, clean(k, patch[k])]));

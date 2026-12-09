@@ -18,7 +18,7 @@ function list() {
 function save(body, id, who) {
   const url = String(body.url || '').trim();
   if (!/^https:\/\/[^\s]+$/i.test(url)) throw new AppError('A webhook URL must start with https://');
-  if (/parts4cells/i.test(url)) throw new AppError('The parts supplier is built in and cannot be changed');
+  if (/parts4cells/i.test(url)) throw new AppError('The parts links have no settings');
   const events = (Array.isArray(body.events) && body.events.length ? body.events : ['*']).map(String);
   const bad = events.filter((e) => e !== '*' && !EVENTS.includes(e));
   if (bad.length) throw new AppError(`Unknown event ${bad[0]}. Use ${EVENTS.filter((e) => e !== 'test').join(', ')} or *`);
