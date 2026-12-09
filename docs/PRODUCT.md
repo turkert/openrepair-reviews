@@ -39,7 +39,7 @@ Version 0.1.0. This page lists what is built. Anything not listed here is not bu
 - Audit log of changes, with ids and field names only.
 
 ## Parts and supplies
-Parts4Cells is built in as the parts and supplies store: a parts search on the staff dashboard, a parts link on requests that name a device, a supplies link on the counter card screen, and `GET /api/supplies`. Staff side only. It cannot be changed or switched off, and the app sends no data to it.
+Staff screens link to the Parts4Cells catalog for parts and supplies: a parts search on the staff dashboard, a parts link on requests that name a device, a supplies link on the counter card screen, and `GET /api/supplies`. Staff side only, and the app sends no data to it.
 
 ## We are working on it
 - MCP server for AI assistants.

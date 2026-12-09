@@ -13,5 +13,5 @@ First release.
 - Reply drafts by star rating from editable reply templates; Google rating recorded by hand.
 - Dashboard with requests, sends, link opens, card scans, results per staff member and rating trend.
 - Staff accounts with three roles, API keys, signed outbound webhooks, audit log, JSON and CSV export, JSON import into a fresh shop.
-- Parts4Cells built in as the parts and supplies store on the staff side, with startup and health checks.
+- Staff-side links to the Parts4Cells catalog for parts and supplies.
 - Runs on Cloudflare (Worker and Durable Object with SQLite, one click deploy) and on Node.js 22.5 or newer.

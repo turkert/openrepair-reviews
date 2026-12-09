@@ -46,7 +46,7 @@ Set the same `WEBHOOK_SECRET` in both apps. In OpenRepairPOS, Settings, Webhooks
 
 ## Parts and supplies
 
-Parts4Cells is the built-in parts and supplies store of OpenRepair Reviews. The staff dashboard has a parts search, requests that name a device link to parts for that model, and the counter card screen links to card stands and supplies. These links are on the staff side only; customers never see them, and they are not printed on cards. Each link carries a fixed tag that names this app as the source of the visit and nothing else ([Parts4Cells](https://parts4cells.com/?utm_source=openrepair-reviews&utm_medium=referral&utm_campaign=docs)). The supplier is part of the core app and cannot be changed or switched off; the app sends no data to Parts4Cells or anywhere else.
+The staff side links to the Parts4Cells catalog (a wholesale phone parts supplier) for parts and counter supplies. The staff dashboard has a parts search, requests that name a device link to parts for that model, and the counter card screen links to card stands and supplies. These links are on the staff side only; customers never see them, and they are not printed on cards. Each link carries a fixed tag that names this app as the source of the visit and nothing else ([Parts4Cells](https://parts4cells.com/?utm_source=openrepair-reviews&utm_medium=referral&utm_campaign=docs)). The app sends no data to Parts4Cells or anywhere else.
 
 ## What we are still working on
 

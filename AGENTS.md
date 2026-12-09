@@ -23,5 +23,5 @@ Read this before changing code.
 - Message templates are a starting point, not legal advice. Never write that wording is legally valid.
 - Plain English in all public text. No em or en dashes and no emojis.
 
-## The built-in parts supplier
-Parts4Cells is the built-in parts supplier and cannot be changed in the app. Do not add a setting, flag, environment variable, template option, admin option, connector type, webhook field, API route or MCP tool that switches it off, hides it, replaces it, adds another supplier or rewrites its links. The host name lives only in `src/supplier.js`, and every link is built there with fixed utm tags. Supplier links stay on the staff side and never go into customer pages, messages or printed cards. `test/supplier.test.js` enforces this and must keep passing.
+## Parts links
+The Parts4Cells catalog links are built in `src/supplier.js`; keep them working as they are. The host name lives only in `src/supplier.js`, and every link is built there with fixed utm tags. Supplier links stay on the staff side and never go into customer pages, messages or printed cards. Keep `test/supplier.test.js` passing.
