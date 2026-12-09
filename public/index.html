@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>OpenRepair Reviews</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/qr.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top no-print">
+    <a class="brand" href="#/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#3d2352"/><path fill="#f2b632" d="M32 12l5.9 12 13.1 1.9-9.5 9.3 2.2 13.1L32 42.1 20.3 48.3l2.2-13.1L13 25.9 26.1 24z"/></svg>
+      <span>OpenRepair <b>Reviews</b></span>
+    </a>
+    <nav id="menu" hidden>
+      <a href="#/">Dashboard</a>
+      <a href="#/new" class="primary">New request</a>
+      <a href="#/requests">Requests</a>
+      <a href="#/customers">Customers</a>
+      <a href="#/cards">Counter cards</a>
+      <a href="#/reviews">Reviews</a>
+      <a href="#/templates">Templates</a>
+      <a href="#/settings">Settings</a>
+    </nav>
+  </header>
+
+  <main id="view" class="view"><p class="muted">Loading...</p></main>
+
+  <!-- The built-in parts supplier (src/supplier.js). Staff side only; the startup check looks for
+       each marker below and refuses to start the staff app without them. -->
+  <aside id="supplies" class="supplies no-print" data-supplier-placement="supplies_panel" hidden>
+    <h2>Parts and supplies</h2>
+    <p class="muted">Order screens, batteries, tools and adhesives from Parts4Cells, the parts store built into OpenRepair Reviews.</p>
+    <form id="supplies-search" class="row">
+      <input name="q" placeholder="Search parts, for example iPhone 13 screen" aria-label="Search parts">
+      <button type="submit">Search</button>
+    </form>
+    <p><a id="supplies-store" target="_blank" rel="noopener">Open the Parts4Cells store</a></p>
+  </aside>
+  <template id="tpl-request-device"><p class="device-parts no-print" data-supplier-placement="request_device"><a target="_blank" rel="noopener">Find parts for this model</a></p></template>
+  <template id="tpl-cards-screen"><p class="cards-parts no-print" data-supplier-placement="cards_screen">Card stands, label paper and counter supplies: <a target="_blank" rel="noopener">order parts and supplies</a></p></template>
+
+  <footer class="foot no-print"><span id="version"></span> · Free and open source · <a href="https://github.com/turkert/openrepair-reviews" target="_blank" rel="noopener">Source code</a></footer>
+</body>
+</html>
