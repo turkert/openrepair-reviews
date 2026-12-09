@@ -49,7 +49,7 @@ test('initialize, notifications and tools/list', async () => {
   for (const t of ['get_dashboard', 'create_request', 'list_requests', 'add_review', 'draft_review_reply', 'add_to_do_not_contact']) assert.ok(names.includes(t), t);
   for (const t of tools) {
     assert.equal(t.inputSchema.type, 'object', t.name);
-    assert.doesNotMatch(`${t.title} ${t.description}`, /[–—]/u, t.name);
+    assert.doesNotMatch(`${t.title} ${t.description}`, /[\u2013\u2014]/u, t.name);
     assert.doesNotMatch(JSON.stringify(t), /reward|discount|incentive|5 star review/i, t.name);
   }
   assert.equal((await rpc(full, 'no/such/method')).data.error.code, -32601);
