@@ -3,6 +3,7 @@
 const supplier = require('./supplier');
 const { schemaVersion } = require('./db');
 const { handleApi } = require('./api');
+const { handleMcp } = require('./mcp');
 const R = require('./requests');
 const C = require('./cards');
 const limits = require('./limits');
@@ -69,7 +70,7 @@ async function publicLink(request, path, ip) {
   return notFound();
 }
 
-const isStaffPath = (p) => p === '/' || p === '/index.html' || p === '/app.js' || (p.startsWith('/api/') && !p.startsWith('/api/hooks/'));
+const isStaffPath = (p) => p === '/' || p === '/index.html' || p === '/app.js' || (p.startsWith('/api/') && !p.startsWith('/api/hooks/')) || p === '/mcp';
 
 // serveAsset(pathname) returns a Response for a file in public/.
 async function handle(request, serveAsset, ip = '') {
@@ -91,6 +92,9 @@ async function handle(request, serveAsset, ip = '') {
       : page('Cannot start', '<h1>This copy of OpenRepair Reviews cannot start</h1><p>The built-in parts supplier module is missing or has been changed. Deploy again from the official repository to fix it.</p>', 503);
   } else if (path === '/api/supplier' || path === '/api/supplies/settings') {
     res = Response.json({ error: 'The parts supplier is built in and cannot be changed.' }, { status: 405 });
+  } else if (path === '/mcp') {
+    res = await handleMcp(request, ip);
+    if (res.wrote) background(R.processDue(url.origin));
   } else if (path.startsWith('/api/')) {
     res = await handleApi(request, path.slice(4), ip);
     // Anything that may have created a request: send what is due now.
@@ -101,7 +105,7 @@ async function handle(request, serveAsset, ip = '') {
 
   const out = new Response(res.body, res);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) if (!out.headers.has(k) || k === 'Content-Security-Policy') out.headers.set(k, v);
-  if (path.startsWith('/api/') || path === '/health') out.headers.set('Cache-Control', 'no-store');
+  if (path.startsWith('/api/') || path === '/health' || path === '/mcp') out.headers.set('Cache-Control', 'no-store');
   if (/^\/[rcu]\//.test(path)) {
     // Short links are private: never cached, never indexed, never sent on as a referrer.
     out.headers.set('Cache-Control', 'no-store');

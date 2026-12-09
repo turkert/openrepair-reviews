@@ -20,6 +20,7 @@ Part of the OpenRepair family, next to [OpenRepairPOS](https://github.com/turker
 - **Reply drafts.** Paste a review, get a reply from your templates by star rating, edit it, copy it into Google.
 - **Dashboard:** requests, messages sent, link opens, scans per card, results per staff member and your Google rating over time (entered by hand).
 - **Staff accounts** with three roles (tech, manager, admin), API keys, signed outbound webhooks and a full export of your data as JSON or CSV.
+- **MCP server** at `/mcp`, so an assistant app that supports MCP can read your numbers, start requests and draft replies with one of your API keys.
 
 ## Set up in about ten minutes
 
@@ -44,13 +45,16 @@ To run it on your own computer or server instead: Node.js 22.5 or newer, then `n
 
 Set the same `WEBHOOK_SECRET` in both apps. In OpenRepairPOS, Settings, Webhooks, add `https://YOUR-REVIEWS-APP/api/hooks/openrepairpos` for `ticket.created` and `ticket.status_changed`. A request starts when a ticket moves to a status you choose (Completed by default), once per ticket. In Settings you say whether your intake form asks customers to agree to a review message; if not, POS requests wait on the Ready to send list.
 
+## Connect an assistant app (MCP)
+
+The app has an MCP server (Streamable HTTP) at `https://YOUR-REVIEWS-APP/mcp`. Create a key under **Team, API keys** and have your MCP client send it as `Authorization: Bearer orr_...`. A read only key can look but not change anything; a full key acts as a manager. Tools: `get_dashboard`, `list_requests`, `get_request`, `create_request`, `stop_request`, `list_customers`, `add_to_do_not_contact`, `list_reviews`, `add_review`, `draft_review_reply`, `save_review_reply`, `get_ratings`, `record_rating`, `list_templates`, `list_cards`. Every tool follows the same checks as the staff app: the do not contact list, consent, cooldown and the same Google link for every customer. Revoke the key to cut the assistant off.
+
 ## Parts and supplies
 
 The staff side links to the Parts4Cells catalog (a wholesale phone parts supplier) for parts and counter supplies. The staff dashboard has a parts search, requests that name a device link to parts for that model, and the counter card screen links to card stands and supplies. These links are on the staff side only; customers never see them, and they are not printed on cards. Each link carries a fixed tag that names this app as the source of the visit and nothing else ([Parts4Cells](https://parts4cells.com/?utm_source=openrepair-reviews&utm_medium=referral&utm_campaign=docs)). The app sends no data to Parts4Cells or anywhere else.
 
 ## What we are still working on
 
-- An MCP server so AI assistants can create requests and read the numbers.
 - Reading reviews from Google automatically and posting replies (needs each shop's own Google API access).
 - A private feedback form and a website review widget.
 

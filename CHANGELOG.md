@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- MCP server at `/mcp` (Streamable HTTP) with 15 tools for requests, customers, the do not contact list, reviews, reply drafts, ratings, templates and cards. Uses the shop's API keys and the same rules as the REST API.
+
 ## 0.1.0 (2026-12-09)
 
 First release.

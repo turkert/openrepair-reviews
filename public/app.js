@@ -573,7 +573,7 @@
       e.preventDefault();
       try { const k = await api('POST', '/api-keys', formData(form)); out.textContent = `New key (shown once): ${k.key}`; } catch (x) { showError(err, x); }
     } } }, h('input', { name: 'name', placeholder: 'Key name', required: true, 'aria-label': 'Key name' }), check('Read only', h('input', { type: 'checkbox', name: 'read_only' })), h('button', { type: 'submit' }, 'Create key'));
-    return card(h('h2', {}, 'API keys'), h('p', { class: 'muted' }, 'Send Authorization: Bearer KEY to /api. A key acts as a manager, or reads only.'), form, out, err,
+    return card(h('h2', {}, 'API keys'), h('p', { class: 'muted' }, 'Send Authorization: Bearer KEY to /api. A key acts as a manager, or reads only.'), h('p', { class: 'muted' }, `MCP server for assistant apps: ${location.origin}/mcp with the same Authorization header. A read only key lets the assistant look but not change anything.`), form, out, err,
       keys.length ? h('table', {}, h('tbody', {}, keys.map((k) => h('tr', {}, h('td', {}, k.name), h('td', {}, `${k.prefix}...`), h('td', {}, k.revoked_at ? 'revoked' : k.read_only ? 'read only' : 'full'),
         h('td', {}, k.revoked_at ? null : h('button', { type: 'button', class: 'ghost small', on: { click: async () => { await api('DELETE', `/api-keys/${k.id}`); showSettings(); } } }, 'Revoke')))))) : null);
   }

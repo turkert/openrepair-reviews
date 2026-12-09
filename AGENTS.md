@@ -11,6 +11,7 @@ Read this before changing code.
 - `src/templates.js` holds message and reply templates and the checks that refuse rewards and rating requests.
 - Scheduled sends: `processDue()` sends what is due. On Cloudflare the Durable Object alarm calls it (`src/worker.mjs`); on Node.js a one minute timer does (`server.js`).
 - `src/api.js` is the REST API under /api: `add(method, path, role, handler)`, the lowest role allowed per route. A new public route needs a row in `test/auth.test.js`.
+- `src/mcp.js` is the MCP server at `/mcp`. Each tool maps to one REST route and runs through `handleApi` with the caller's key; add tools there, not new logic.
 - `public/` is the staff app (`index.html`, `app.js`, `app.css`) and `qr.js`, our own QR code writer. Build elements with the `h()` helper and set text with textContent; never use innerHTML. No inline scripts: the Content-Security-Policy blocks them.
 - `src/clock.js` is the one source of the current time and `src/random.js` the one source of random bytes, so tests can control them.
 - `test/` uses `node --test`. Run `npm test`. To test the Cloudflare build, run `npx wrangler dev --persist-to "$(mktemp -d)"` and then `TEST_URL=http://localhost:8787 npm test` on that fresh database. Tests that move the clock or mock providers run on Node.js only.

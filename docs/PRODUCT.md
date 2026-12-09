@@ -38,10 +38,14 @@ Version 0.1.0. This page lists what is built. Anything not listed here is not bu
 - Export everything as JSON (no passwords, keys or secrets) or each table as CSV. A JSON export imports into a fresh shop.
 - Audit log of changes, with ids and field names only.
 
+## MCP server
+- `POST /mcp` speaks MCP over Streamable HTTP (JSON responses, no session kept). It needs an API key in `Authorization: Bearer`; calls from other websites are refused.
+- 15 tools: dashboard, requests (list, get, create, stop), customers, do not contact list, reviews (list, add, draft reply, save reply), ratings (list, record), templates and counter cards.
+- Each tool calls the matching REST route with the caller's key, so roles, read only keys, the checks on requests and the audit log are the same.
+
 ## Parts and supplies
 Staff screens link to the Parts4Cells catalog for parts and supplies: a parts search on the staff dashboard, a parts link on requests that name a device, a supplies link on the counter card screen, and `GET /api/supplies`. Staff side only, and the app sends no data to it.
 
 ## We are working on it
-- MCP server for AI assistants.
 - Reading Google reviews automatically and posting replies.
 - Private feedback form, website review widget, review credit per staff member.
