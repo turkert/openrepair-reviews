@@ -15,7 +15,7 @@ code { background: #f1ebf3; padding: .1rem .35rem; border-radius: 6px; word-brea
 .block { display: block; }
 .error { color: var(--bad); }
 .ok { color: var(--ok); }
-.pre { white-space: pre-wrap; background: #faf8fb; border: 1px solid var(--line); border-radius: 10px; padding: .75rem; }
+.pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #faf8fb; border: 1px solid var(--line); border-radius: 10px; padding: .75rem; }
 
 .top { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: .75rem 1.25rem; background: var(--plum); color: #fff; }
 .brand { display: flex; align-items: center; gap: .5rem; color: #fff; text-decoration: none; font-size: 1.1rem; }
@@ -57,6 +57,7 @@ a.tile:hover { border-color: var(--plum-2); }
 .tile-value { font-size: 2rem; font-weight: 800; color: var(--plum); }
 .tile-label { font-weight: 700; }
 .big { font-size: 1.8rem; font-weight: 800; margin: 0 0 .5rem; color: var(--plum); }
+.big .muted { font-size: 1rem; font-weight: 600; }
 
 .bars { display: flex; align-items: flex-end; gap: 3px; height: 120px; }
 .bar { flex: 1; max-width: 28px; position: relative; height: 100%; display: flex; align-items: flex-end; }
